@@ -681,6 +681,41 @@
     }
 
 }
+
+/* QR CODE DESIGN */
+.qr-section {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin: 20px auto;
+}
+
+.qr-card {
+    background: var(--paper);
+    border: 2px solid var(--accent);
+    border-radius: 15px;
+    box-shadow: 4px 4px 0 rgba(143,165,138,0.45);
+    flex-shrink: 0;
+}
+
+.qr-card img {
+    display: block;
+    width: 90px;
+    height: 90px;
+}
+
+.qr-title {
+    color: var(--accent);
+    font-weight: 700;
+    font-size: 14px;
+}
+
+.qr-subtitle {
+    color: #777;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
   </style>
 </head>
 
@@ -711,20 +746,27 @@
     </div>
   </nav>
 
-  <section class="hero">
-    <div class="row align-items-center position-relative">
-      <div class="col-md-7">
-        <p class="fs-5 mb-1 fw-bold">Hello, I'm</p>
-        <h1>ARLINE</h1>
-        <h5 class="fw-bold mb-4">IT STUDENT • LEARNER • DREAMER</h5>
 
-        <p class="mb-4">
-          I am a BSIT student who enjoys learning web development, design, and programming. I love creating projects that help me improve my skills and knowledge in technology.
-        </p>
 
-        <a href="#projects" class="btn btn-green mb-4">View Work</a>
+<section class="hero">
+  <div class="row align-items-center position-relative">
 
-        <div class="social">
+    <!-- LEFT SIDE: INTRODUCTION -->
+    <div class="col-md-7">
+
+      <p class="fs-5 mb-1 fw-bold">Hello, I'm</p>
+      <h1>ARLINE</h1>
+      <h5 class="fw-bold mb-4">IT STUDENT • LEARNER • DREAMER</h5>
+
+      <p class="mb-4">
+        I am a BSIT student who enjoys learning web development, design, and programming. I love creating projects that help me improve my skills and knowledge in technology.
+      </p>
+
+      <!-- VIEW WORK AND SOCIAL ICONS -->
+      <div class="d-flex align-items-center flex-wrap gap-4 mb-4">
+        <a href="#projects" class="btn btn-green">View Work</a>
+
+        <div class="social d-flex align-items-center gap-3">
           <i class="bi bi-facebook"></i>
           <i class="bi bi-github"></i>
           <i class="bi bi-instagram"></i>
@@ -732,13 +774,46 @@
         </div>
       </div>
 
-      <div class="col-md-5 text-center position-relative">
-        <div class="hero-photo-frame">
-          <img src="assets/ARLINE.jpg" class="hero-img" alt="Profile">
+      <!-- QR CODE SECTION -->
+      <div class="qr-section mt-4">
+
+        <div class="qr-card p-2">
+          <img
+            src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&color=107,45,69&bgcolor=255,255,255&data=https%3A%2F%2Farline08.github.io%2FWebDev%2Factivity1%2Fwebdev.html"
+            alt="Portfolio QR Code"
+            width="90"
+            height="90"
+          >
         </div>
+
+        <div class="qr-text">
+          <h6 class="qr-title mb-1">Scan to See My Work!</h6>
+          <p class="qr-subtitle mb-0">
+            Explore my WebDev<br>
+            and discover my projects.
+          </p>
+        </div>
+
+      </div>
+
+    </div>
+    <!-- END LEFT SIDE -->
+
+    <!-- RIGHT SIDE: PROFILE PHOTO -->
+    <div class="col-md-5 text-center position-relative">
+      <div class="hero-photo-frame">
+        <img src="assets/ARLINE.jpg" class="hero-img" alt="Profile">
       </div>
     </div>
-  </section>
+    <!-- END RIGHT SIDE -->
+
+  </div>
+</section>
+
+    </div>
+</section>
+
+  
 
   <section class="section-card" id="about">
     <p class="section-label">ABOUT ME</p>
@@ -1126,6 +1201,7 @@ As a student, I enjoy working on academic projects, exploring different technolo
       </div>
     </div>
   </section>
+
 
   <section class="contact-section" id="contact">
     <div class="row align-items-center">

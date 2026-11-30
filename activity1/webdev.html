@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -105,7 +106,7 @@
       color: white;
     }
 
-    /* PAGE CONTENT */
+    /* MAIN SECTION */
     .section-card {
       width: min(1180px, calc(100% - 34px));
       margin: 30px auto;
@@ -165,48 +166,79 @@
     /* ACTIVITY CARDS */
     .activity-card {
       height: 100%;
+      display: flex;
+      flex-direction: column;
       background: var(--paper);
       border: 2px solid var(--accent);
       border-radius: 24px;
       padding: 24px;
       box-shadow: 8px 8px 0 rgba(143,165,138,0.8);
-      transition: transform 0.2s;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
     }
 
     .activity-card:hover {
-      transform: translateY(-4px);
+      transform: translateY(-5px);
+      box-shadow: 10px 12px 0 rgba(143,165,138,0.65);
     }
 
     .activity-number {
-      display: block;
+      display: inline-block;
+      align-self: flex-start;
       color: var(--accent);
       font-size: 11px;
       font-weight: 900;
       letter-spacing: 1.5px;
       text-transform: uppercase;
-      margin-bottom: 14px;
+      background: var(--soft);
+      padding: 8px 13px;
+      border-radius: 50px;
+      margin-bottom: 16px;
     }
 
     .activity-card h3 {
       color: var(--accent);
       font-weight: 900;
-      font-size: 25px;
-      margin: 14px 0 12px;
+      font-size: 23px;
+      margin: 20px 0 10px;
     }
 
     .activity-card p {
-      line-height: 1.8;
+      line-height: 1.7;
       color: #55515a;
       font-size: 14px;
     }
 
+    /* WEBSITE PREVIEW */
+    .activity-preview {
+      width: 100%;
+      height: 210px;
+      overflow: hidden;
+      border-radius: 16px;
+      border: 1px solid var(--line);
+      background: white;
+    }
+
+
+
+.activity-preview iframe {
+  width: 100%;
+  height: 100%;
+  border: none;
+  pointer-events: auto;
+}
+
+    /* ACTIVITY BUTTON */
     .activity-link {
-      display: inline-block;
-      margin-top: 10px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      align-self: flex-start;
+      margin-top: auto;
       background: var(--accent);
       color: white;
       border-radius: 999px;
-      padding: 9px 18px;
+      padding: 10px 20px;
       font-size: 12px;
       font-weight: 800;
       text-decoration: none;
@@ -218,20 +250,43 @@
       color: white;
     }
 
-    /* WEBSITE PREVIEW */
-    .activity-preview {
-      width: 100%;
-      height: 250px;
-      overflow: hidden;
-      border-radius: 12px;
-      border: 1px solid var(--line);
-      background: white;
+    /* QR CODE */
+    .activity-qr {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      margin-top: 25px;
+      padding: 15px 10px 5px;
+      border-top: 1px dashed var(--line);
     }
 
-    .activity-preview iframe {
-      width: 100%;
-      height: 100%;
-      border: none;
+    .activity-qr img {
+      width: 82px;
+      height: 82px;
+      padding: 5px;
+      background: white;
+      border: 2px solid var(--accent);
+      border-radius: 12px;
+      flex-shrink: 0;
+    }
+
+    .activity-qr .qr-text {
+      text-align: left;
+    }
+
+    .activity-qr .qr-title {
+      color: var(--accent);
+      font-size: 13px;
+      font-weight: 800;
+      margin-bottom: 5px;
+    }
+
+    .activity-qr .qr-subtitle {
+      color: #777;
+      font-size: 11px;
+      line-height: 1.5;
+      margin: 0;
     }
 
     /* CONTACT SECTION */
@@ -329,6 +384,18 @@
         padding: 26px 22px;
       }
 
+      .activity-card {
+        padding: 20px;
+      }
+
+      .activity-preview {
+        height: 220px;
+      }
+
+      .activity-qr {
+        justify-content: flex-start;
+      }
+
       .contact-section {
         padding: 38px 24px;
         border-radius: 30px 30px 0 0;
@@ -351,7 +418,9 @@
   <nav class="navbar navbar-expand-lg">
     <div class="container-fluid">
 
-      <a class="navbar-brand d-flex align-items-center" href="index1.html" aria-label="Home">
+      <a class="navbar-brand d-flex align-items-center"
+         href="index1.html"
+         aria-label="Home">
         <img src="assets/logo.png" alt="Logo" class="logo">
       </a>
 
@@ -362,159 +431,285 @@
         data-bs-target="#navMenu"
         aria-controls="navMenu"
         aria-expanded="false"
-        aria-label="Toggle navigation"
-      >
+        aria-label="Toggle navigation">
+
         <span class="navbar-toggler-icon"></span>
       </button>
 
       <div class="collapse navbar-collapse justify-content-end" id="navMenu">
         <ul class="navbar-nav align-items-center">
-          <li class="nav-item"><a class="nav-link" href="index1.html">About</a></li>
-          <li class="nav-item"><a class="nav-link" href="index1.html">Education</a></li>
-          <li class="nav-item"><a class="nav-link" href="index1.html#skills">Skills</a></li>
-          <li class="nav-item"><a class="nav-link" href="index1.html#projects">Projects</a></li>
-          <li class="nav-item"><a class="nav-link" href="index1.html#experience">Experience</a></li>
-          <li class="nav-item"><a class="nav-link" href="index1.html#goals">Goals</a></li>
-          <li class="nav-item"><a class="nav-link" href="index1.html#contact">Get in Touch</a></li>
-          <li class="nav-item"><a class="btn btn-green" href="webdev.html">WebDev</a></li>
+
+          <li class="nav-item">
+            <a class="nav-link" href="index1.html#about">About</a>
+          </li>
+
+          <li class="nav-item">
+            <a class="nav-link" href="index1.html#education">Education</a>
+          </li>
+
+          <li class="nav-item">
+            <a class="nav-link" href="index1.html#skills">Skills</a>
+          </li>
+
+          <li class="nav-item">
+            <a class="nav-link" href="index1.html#projects">Projects</a>
+          </li>
+
+          <li class="nav-item">
+            <a class="nav-link" href="index1.html#experience">Experience</a>
+          </li>
+
+          <li class="nav-item">
+            <a class="nav-link" href="index1.html#goals">Goals</a>
+          </li>
+
+          <li class="nav-item">
+            <a class="nav-link" href="index1.html#contact">Get in Touch</a>
+          </li>
+
+          <li class="nav-item">
+            <a class="btn btn-green" href="webdev.html">WebDev</a>
+          </li>
+
         </ul>
       </div>
 
     </div>
   </nav>
 
+
   <!-- ACTIVITIES SECTION -->
   <main class="section-card">
 
-    <div class="section-label">Web Development</div>
+    <div class="section-label">WEB DEVELOPMENT</div>
+
     <h1 class="section-title">My Activities</h1>
 
     <p class="mb-4">
       All my Web Development activities, school works, and projects in one place.
     </p>
 
-    <div class="row g-4">
+    <div class="row g-4 align-items-stretch">
 
       <!-- ACTIVITY 01 -->
       <div class="col-12 col-md-6 col-lg-4">
+
         <article class="activity-card">
 
           <span class="activity-number">Activity 01</span>
 
           <div class="activity-preview">
-            <iframe src="gallery.html" title="Bento Layout Preview"></iframe>
+            <iframe
+              src="gallery.html"
+              title="Bento Layout Preview">
+            </iframe>
           </div>
 
           <h3>BENTO LAYOUT</h3>
 
           <p>
-            A Bento Layout organizes content into clean, modern boxes of different sizes.
+            A Bento Layout organizes content into clean, modern boxes
+            of different sizes.
           </p>
 
           <a href="gallery.html" class="activity-link">
-            Open Activity <i class="bi bi-arrow-up-right"></i>
+            Open Activity
+            <i class="bi bi-arrow-up-right"></i>
           </a>
 
+          <!-- ACTIVITY 01 QR -->
+          <div class="activity-qr">
+
+            <img
+              src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&color=107,45,69&bgcolor=255,255,255&data=https%3A%2F%2Farline08.github.io%2FWebDev%2Factivity1%2Fgallery.html"
+              alt="Activity 1 QR Code">
+
+            <div class="qr-text">
+              <div class="qr-title">Scan to Explore!</div>
+              <p class="qr-subtitle">
+                View my Bento Layout activity.
+              </p>
+            </div>
+
+          </div>
+
         </article>
+
       </div>
 
-      <!-- ACTIVITY 02 - BLACKPINK -->
+
+      <!-- ACTIVITY 02 -->
       <div class="col-12 col-md-6 col-lg-4">
+
         <article class="activity-card">
 
           <span class="activity-number">Activity 02</span>
 
           <div class="activity-preview">
-            <iframe src="../activity2/index.html" title="BLACKPINK Website Preview"></iframe>
+            <iframe
+              src="../activity2/index.html"
+              title="BLACKPINK Website Preview">
+            </iframe>
           </div>
 
           <h3>BLACKPINK</h3>
 
           <p>
-            An interactive fan website celebrating BLACKPINK, its members, music, and songs.
+            An interactive fan website celebrating BLACKPINK,
+            its members, music, and songs.
           </p>
 
           <a href="../activity2/index.html" class="activity-link">
-            Open Activity <i class="bi bi-arrow-up-right"></i>
+            Open Activity
+            <i class="bi bi-arrow-up-right"></i>
           </a>
 
+          <!-- ACTIVITY 02 QR -->
+          <div class="activity-qr">
+
+            <img
+              src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&color=107,45,69&bgcolor=255,255,255&data=https%3A%2F%2Farline08.github.io%2FWebDev%2Factivity2%2Findex.html"
+              alt="Activity 2 QR Code">
+
+            <div class="qr-text">
+              <div class="qr-title">Scan to Explore!</div>
+              <p class="qr-subtitle">
+                Visit my BLACKPINK website.
+              </p>
+            </div>
+
+          </div>
+
         </article>
+
       </div>
 
-      <!-- ACTIVITY 03 - RICK AND MORTY -->
+
+      <!-- ACTIVITY 03 -->
       <div class="col-12 col-md-6 col-lg-4">
+
         <article class="activity-card">
 
           <span class="activity-number">Activity 03</span>
 
           <div class="activity-preview">
-            <iframe src="../Activity%203/index.html" title="Rick and Morty Website Preview"></iframe>
+            <iframe
+              src="../Activity%203/index.html"
+              title="Rick and Morty Website Preview">
+            </iframe>
           </div>
 
           <h3>RICK AND MORTY</h3>
 
           <p>
-            An interactive character archive exploring the Rick and Morty universe.
+            An interactive character archive exploring
+            the Rick and Morty universe.
           </p>
 
           <a href="../Activity%203/index.html" class="activity-link">
-            Open Activity <i class="bi bi-arrow-up-right"></i>
+            Open Activity
+            <i class="bi bi-arrow-up-right"></i>
           </a>
 
-        </article>
-      </div>
+          <!-- ACTIVITY 03 QR -->
+          <div class="activity-qr">
 
-    </div>
-  </main>
+            <img
+              src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&color=107,45,69&bgcolor=255,255,255&data=https%3A%2F%2Farline08.github.io%2FWebDev%2FActivity%25203%2Findex.html"
+              alt="Activity 3 QR Code">
 
-  <!-- FOOTER -->
-  <footer class="footer">
-
-    <section class="contact-section" id="contact">
-      <div class="row align-items-center">
-
-        <div class="col-md-6">
-          <p class="section-label">LET'S CONNECT</p>
-          <h3 class="fw-bold">Let's create something amazing</h3>
-
-          <a href="mailto:belenarlineonate@gmail.com" class="btn btn-green">
-            Say Hello
-          </a>
-        </div>
-
-        <div class="col-md-6 mt-4 mt-md-0">
-          <div class="contact-box">
-
-            <div class="contact-mini">
-              <i class="bi bi-envelope-fill"></i>
-              <span>belenarlineonate@gmail.com</span>
-            </div>
-
-            <div class="contact-mini">
-              <i class="bi bi-phone-fill"></i>
-              <span>0995 360 9123</span>
-            </div>
-
-            <div class="contact-mini">
-              <i class="bi bi-geo-alt-fill"></i>
-              <span>San Francisco, Sto. Tomas, Batangas</span>
-            </div>
-
-            <div class="social mt-3">
-              <a href="#" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
-              <a href="#" aria-label="GitHub"><i class="bi bi-github"></i></a>
-              <a href="#" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
-              <a href="#" aria-label="Twitter"><i class="bi bi-twitter-x"></i></a>
+            <div class="qr-text">
+              <div class="qr-title">Scan to Explore!</div>
+              <p class="qr-subtitle">
+                Discover the Rick and Morty activity.
+              </p>
             </div>
 
           </div>
+
+        </article>
+
+      </div>
+
+    </div>
+
+  </main>
+
+
+  <!-- CONTACT SECTION -->
+  <section class="contact-section" id="contact">
+
+    <div class="row align-items-center">
+
+      <div class="col-md-6">
+
+        <p class="section-label">LET'S CONNECT</p>
+
+        <h3 class="fw-bold">Let's create something amazing</h3>
+
+        <a href="mailto:belenarlineonate@gmail.com" class="btn btn-green">
+          Say Hello
+        </a>
+
+      </div>
+
+      <div class="col-md-6 mt-4 mt-md-0">
+
+        <div class="contact-box">
+
+          <div class="contact-mini">
+            <i class="bi bi-envelope-fill"></i>
+            <span>belenarlineonate@gmail.com</span>
+          </div>
+
+          <div class="contact-mini">
+            <i class="bi bi-phone-fill"></i>
+            <span>0995 360 9123</span>
+          </div>
+
+          <div class="contact-mini">
+            <i class="bi bi-geo-alt-fill"></i>
+            <span>San Francisco, Sto. Tomas, Batangas</span>
+          </div>
+
+          <div class="social mt-3">
+
+            <a href="#" aria-label="Facebook">
+              <i class="bi bi-facebook"></i>
+            </a>
+
+            <a href="#" aria-label="GitHub">
+              <i class="bi bi-github"></i>
+            </a>
+
+            <a href="#" aria-label="Instagram">
+              <i class="bi bi-instagram"></i>
+            </a>
+
+            <a href="#" aria-label="Twitter">
+              <i class="bi bi-twitter-x"></i>
+            </a>
+
+          </div>
+
         </div>
 
       </div>
-    </section>
 
+    </div>
+
+  </section>
+
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <p>
+      © 2026 Arline Portfolio. All Rights Reserved.
+    </p>
   </footer>
 
+
+  <!-- BOOTSTRAP SCRIPT -->
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
 
 </body>
